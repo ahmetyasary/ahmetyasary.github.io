@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahmet Yaşar Yıldırım — Proje Sunumları</title>
-<meta name="description" content="Ahmet Yaşar Yıldırım — CV ve proje sunumları: mobil oyunlar, uygulamalar ve oynanabilir reklamlar.">
+<title>Ahmet Yaşar Yıldırım — Project Decks</title>
+<meta name="description" content="Ahmet Yaşar Yıldırım — CV and project decks: mobile games, apps and playable ads.">
 <link rel="canonical" href="https://ahmetyasary.github.io/deck/">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -15,51 +15,65 @@
   :root { --ink:#120E1F; --plum:#1E1633; --card:#2A2047; --text:#F5F0FA; --muted:#D2CCE6; --coral:#FF8A5C; --mint:#5EEAD4; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--ink); color: var(--text); font-family: Inter, system-ui, sans-serif; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 64px 24px 80px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 64px 24px 80px; position: relative; }
+  .lang { position: absolute; top: 24px; right: 24px; display: flex; background: var(--card); border-radius: 999px; padding: 4px; }
+  .lang button { background: none; border: 0; color: var(--muted); font: 700 13px Inter, system-ui, sans-serif; letter-spacing: 1px; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--mint); color: var(--ink); }
   .kicker { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 3px; color: var(--mint); font-size: 14px; margin: 0 0 12px; }
   h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 7vw, 72px); line-height: 1; margin: 0 0 16px; }
   .lead { color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0 0 32px; max-width: 680px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .main { display: inline-block; background: var(--coral); color: var(--ink); font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: 999px; }
   .main:hover { background: #FFB396; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .ghost { display: inline-block; border: 2px solid var(--mint); color: var(--mint); font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 999px; }
   .ghost:hover { background: var(--mint); color: var(--ink); }
+  .note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
   h2 { font-family: 'Space Grotesk', sans-serif; font-size: 28px; margin: 56px 0 20px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-  .tile { background: var(--card); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--text); text-decoration: none; }
+  .tile { position: relative; background: var(--card); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--text); }
   .tile:hover { outline: 2px solid var(--coral); }
   .tile img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
   .name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; }
   .type { color: var(--muted); font-size: 14px; }
-  .go { color: var(--coral); font-weight: 700; font-size: 14px; margin-top: auto; }
+  .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+  .go { color: var(--coral); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .go::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+  .store { position: relative; z-index: 1; color: var(--mint); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .store:hover { text-decoration: underline; }
   footer { margin-top: 64px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   footer a { color: var(--mint); text-decoration: none; }
+  @media (max-width: 600px) { .wrap { padding-top: 80px; } }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <p class="kicker">PROJE SUNUMLARI</p>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+  </div>
+
+  <p class="kicker" data-i18n="kicker">PROJECT DECKS</p>
   <h1>Ahmet Yaşar Yıldırım</h1>
-  <p class="lead">Uygulama, oyun ve oynanabilir reklam geliştirici. Tüm projeleri tek başına, fikirden yayına geliştirdim. Ana sunumdan başlayıp her projenin kendi sunumuna geçebilirsiniz.</p>
+  <p class="lead" data-i18n="lead">App, game and playable ad developer. I built every project solo, from idea to release. Start with the main deck, then jump into each project's own deck.</p>
   <div class="actions">
-    <a class="main" href="projeler.pdf">Ana sunumu aç</a>
-    <a class="ghost" href="Ahmet_Yasar_Yildirim_CV_Basic.docx" download>CV (Türkçe)</a>
-    <a class="ghost" href="Ahmet_Yasar_Yildirim_CV_Basic_EN.docx" download>CV (English)</a>
+    <a class="main" href="projeler.pdf" data-i18n="openMain">Open main deck</a>
+    <a class="ghost" href="../docs/cv.pdf" target="_blank" rel="noopener" data-i18n="cv">CV (PDF)</a>
+  </div>
+  <p class="note" data-i18n="note">Decks are in Turkish.</p>
+
+  <h2 data-i18n="games">Games</h2>
+  <div class="grid">
+    <div class="tile"><img src="img/roller.png" alt=""><span class="name">Roller Sort</span><span class="type" data-i18n="mobileGame">Mobile game · Unity</span><div class="links"><a class="go" href="roller-sort.pdf" data-i18n="open">Open deck →</a></div></div>
+    <div class="tile"><img src="img/parkology.png" alt=""><span class="name">Parkology: Block Loop</span><span class="type" data-i18n="mobileGameStore">Mobile game · Unity · App Store</span><div class="links"><a class="go" href="parkology.pdf" data-i18n="open">Open deck →</a><a class="store" href="https://apps.apple.com/app/parkology-block-loop/id6829916996" target="_blank" rel="noopener">App Store ↗</a></div></div>
+    <div class="tile"><img src="img/memojong.png" alt=""><span class="name">Memojong</span><span class="type" data-i18n="mobileGame">Mobile game · Unity</span><div class="links"><a class="go" href="memojong.pdf" data-i18n="open">Open deck →</a></div></div>
+    <div class="tile"><img src="img/dustwar.jpg" alt=""><span class="name">Dust War</span><span class="type" data-i18n="webGame">Web game · Three.js</span><div class="links"><a class="go" href="dust-war.pdf" data-i18n="open">Open deck →</a></div></div>
   </div>
 
-  <h2>Oyunlar</h2>
+  <h2 data-i18n="apps">Apps and playable ads</h2>
   <div class="grid">
-    <a class="tile" href="roller-sort.pdf"><img src="img/roller.png" alt=""><span class="name">Roller Sort</span><span class="type">Mobil oyun · Unity</span><span class="go">Sunumu aç →</span></a>
-    <a class="tile" href="parkology.pdf"><img src="img/parkology.png" alt=""><span class="name">Parkology: Block Loop</span><span class="type">Mobil oyun · Unity</span><span class="go">Sunumu aç →</span></a>
-    <a class="tile" href="memojong.pdf"><img src="img/memojong.png" alt=""><span class="name">Memojong</span><span class="type">Mobil oyun · Unity</span><span class="go">Sunumu aç →</span></a>
-    <a class="tile" href="dust-war.pdf"><img src="img/dustwar.jpg" alt=""><span class="name">Dust War</span><span class="type">Web oyunu · Three.js</span><span class="go">Sunumu aç →</span></a>
-  </div>
-
-  <h2>Uygulamalar ve oynanabilir reklam</h2>
-  <div class="grid">
-    <a class="tile" href="orderix.pdf"><img src="img/orderix.png" alt=""><span class="name">Orderix</span><span class="type">Mobil uygulama · Flutter · App Store</span><span class="go">Sunumu aç →</span></a>
-    <a class="tile" href="navvi-maps.pdf"><img src="img/navvi.png" alt=""><span class="name">Navvi Maps</span><span class="type">Mobil uygulama · Flutter · App Store</span><span class="go">Sunumu aç →</span></a>
-    <a class="tile" href="puzzle-lab.pdf"><img src="img/puzzlelab.jpg" alt=""><span class="name">Puzzle Lab</span><span class="type">Oynanabilir reklam · HTML5</span><span class="go">Sunumu aç →</span></a>
+    <div class="tile"><img src="img/orderix.png" alt=""><span class="name">Orderix</span><span class="type" data-i18n="mobileApp">Mobile app · Flutter · App Store</span><div class="links"><a class="go" href="orderix.pdf" data-i18n="open">Open deck →</a><a class="store" href="https://apps.apple.com/app/id6762640067" target="_blank" rel="noopener">App Store ↗</a></div></div>
+    <div class="tile"><img src="img/navvi.png" alt=""><span class="name">Navvi Maps</span><span class="type" data-i18n="mobileApp">Mobile app · Flutter · App Store</span><div class="links"><a class="go" href="navvi-maps.pdf" data-i18n="open">Open deck →</a><a class="store" href="https://apps.apple.com/app/navvi-maps/id6807830248" target="_blank" rel="noopener">App Store ↗</a></div></div>
+    <div class="tile"><img src="img/puzzlelab.jpg" alt=""><span class="name">Puzzle Lab</span><span class="type" data-i18n="playable">Playable ad · HTML5</span><div class="links"><a class="go" href="puzzle-lab.pdf" data-i18n="open">Open deck →</a><a class="store" href="../puzzle-lab/" data-i18n="demo">Demo ↗</a></div></div>
   </div>
 
   <footer>
@@ -70,5 +84,56 @@
     <a href="../">ahmetyasary.github.io</a>
   </footer>
 </main>
+<script>
+(function () {
+  var T = {
+    tr: {
+      title: "Ahmet Yaşar Yıldırım — Proje Sunumları",
+      kicker: "PROJE SUNUMLARI",
+      lead: "Uygulama, oyun ve oynanabilir reklam geliştirici. Tüm projeleri tek başına, fikirden yayına geliştirdim. Ana sunumdan başlayıp her projenin kendi sunumuna geçebilirsiniz.",
+      openMain: "Ana sunumu aç",
+      cv: "CV (PDF, İngilizce)",
+      note: "",
+      games: "Oyunlar",
+      apps: "Uygulamalar ve oynanabilir reklam",
+      open: "Sunumu aç →",
+      demo: "Demo ↗",
+      mobileGame: "Mobil oyun · Unity",
+      mobileGameStore: "Mobil oyun · Unity · App Store",
+      webGame: "Web oyunu · Three.js",
+      mobileApp: "Mobil uygulama · Flutter · App Store",
+      playable: "Oynanabilir reklam · HTML5"
+    }
+  };
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var en = { title: document.title };
+  nodes.forEach(function (n) { en[n.dataset.i18n] = n.textContent; });
+  T.en = en;
+
+  function apply(lang) {
+    var d = T[lang] || T.en;
+    document.documentElement.lang = lang;
+    document.title = d.title;
+    nodes.forEach(function (n) {
+      var v = d[n.dataset.i18n];
+      n.textContent = v;
+      n.hidden = v === "";
+    });
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+    try { localStorage.setItem("deck-lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.dataset.lang); });
+  });
+
+  var q = new URLSearchParams(location.search).get("lang");
+  var saved = null;
+  try { saved = localStorage.getItem("deck-lang"); } catch (e) {}
+  apply(T[q] ? q : (T[saved] ? saved : "en"));
+})();
+</script>
 </body>
 </html>
